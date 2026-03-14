@@ -1,0 +1,289 @@
+/* ============================= */
+/* GLOBAL PAGE ANIMATION */
+/* ============================= */
+
+body{
+
+font-family:Arial;
+background:#f4f6f7;
+text-align:center;
+margin-top:120px;
+
+animation:pageFade 1s ease;
+
+}
+
+@keyframes pageFade{
+
+from{
+opacity:0;
+transform:translateY(20px);
+}
+
+to{
+opacity:1;
+transform:translateY(0);
+}
+
+}
+
+
+
+/* ============================= */
+/* LOGO ANIMATION */
+/* ============================= */
+
+.logo h1{
+
+font-size:50px;
+color:#2e86c1;
+
+opacity:0;
+transform:translateY(-40px);
+
+animation:logoDrop 1s forwards;
+
+}
+
+@keyframes logoDrop{
+
+to{
+opacity:1;
+transform:translateY(0);
+}
+
+}
+
+
+
+/* ============================= */
+/* SEARCH BOX */
+/* ============================= */
+
+.search-box{
+
+margin-top:30px;
+
+}
+
+.search-box input{
+
+width:500px;
+padding:14px;
+font-size:16px;
+border-radius:30px;
+border:1px solid #ccc;
+outline:none;
+
+transition:0.3s;
+
+}
+
+
+/* SEARCH BAR ANIMATION */
+
+.search-box input:focus{
+
+width:540px;
+
+box-shadow:0px 6px 20px rgba(0,0,0,0.2);
+
+}
+
+
+
+/* ============================= */
+/* SEARCH BUTTON */
+/* ============================= */
+
+.search-box button{
+
+padding:14px 25px;
+margin-left:10px;
+
+border:none;
+background:#2e86c1;
+color:white;
+
+border-radius:30px;
+
+cursor:pointer;
+
+transition:0.3s;
+
+}
+
+.search-box button:hover{
+
+background:#1f618d;
+
+transform:scale(1.08);
+
+}
+
+
+
+/* ============================= */
+/* CONTOH PENCARIAN */
+/* ============================= */
+
+.example{
+
+margin-top:40px;
+
+}
+
+.example-list{
+
+display:flex;
+flex-wrap:wrap;
+justify-content:center;
+
+gap:12px;
+
+margin-top:20px;
+
+}
+
+
+
+.example-list span{
+
+background:#ffffff;
+
+border:1px solid #ddd;
+
+padding:10px 15px;
+
+border-radius:20px;
+
+cursor:pointer;
+
+font-size:14px;
+
+transition:0.25s;
+
+}
+
+
+/* HOVER ANIMATION */
+
+.example-list span:hover{
+
+background:#e8f0fe;
+
+transform:translateY(-5px);
+
+box-shadow:0px 6px 12px rgba(0,0,0,0.1);
+
+}
+
+
+
+/* ============================= */
+/* SUGGESTION BOX */
+/* ============================= */
+
+.suggestion-box{
+
+width:500px;
+
+margin:auto;
+
+background:white;
+
+border:1px solid #ddd;
+
+border-top:none;
+
+animation:suggestionAppear 0.3s ease;
+
+}
+
+@keyframes suggestionAppear{
+
+from{
+opacity:0;
+transform:translateY(-10px);
+}
+
+to{
+opacity:1;
+transform:translateY(0);
+}
+
+}
+
+
+
+.suggestion-box div{
+
+padding:10px;
+
+cursor:pointer;
+
+transition:0.2s;
+
+}
+
+.suggestion-box div:hover{
+
+background:#f2f2f2;
+
+}
+
+
+
+/* ============================= */
+/* RESULT PAGE */
+/* ============================= */
+
+.result{
+
+width:60%;
+
+margin:auto;
+
+background:white;
+
+padding:40px;
+
+margin-top:40px;
+
+border-radius:10px;
+
+animation:resultAppear 0.8s ease;
+
+}
+
+@keyframes resultAppear{
+
+from{
+opacity:0;
+transform:scale(0.95);
+}
+
+to{
+opacity:1;
+transform:scale(1);
+}
+
+}
+
+
+
+/* ============================= */
+/* TOP BAR */
+/* ============================= */
+
+.topbar{
+
+background:#2e86c1;
+
+color:white;
+
+padding:20px;
+
+animation:pageFade 1s ease;
+
+}

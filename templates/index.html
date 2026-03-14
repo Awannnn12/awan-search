@@ -1,0 +1,319 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+
+<title>Dzakwan's Search</title>
+
+<style>
+
+/* PAGE ANIMATION */
+
+body{
+font-family:Arial;
+background:#f4f6f7;
+text-align:center;
+margin-top:120px;
+animation:pageFade 1s ease;
+}
+
+@keyframes pageFade{
+from{opacity:0; transform:translateY(20px);}
+to{opacity:1; transform:translateY(0);}
+}
+
+
+/* LOGO */
+
+.logo h1{
+font-size:55px;
+color:#2e86c1;
+animation:logoDrop 1s ease;
+}
+
+@keyframes logoDrop{
+from{opacity:0; transform:translateY(-40px);}
+to{opacity:1; transform:translateY(0);}
+}
+
+
+/* SEARCH BAR */
+
+.search-box input{
+
+width:500px;
+padding:14px;
+font-size:16px;
+
+border-radius:30px;
+border:1px solid #ccc;
+
+outline:none;
+
+transition:0.3s;
+
+}
+
+.search-box input:focus{
+
+width:540px;
+
+box-shadow:0 6px 20px rgba(0,0,0,0.2);
+
+}
+
+
+/* SEARCH BUTTON */
+
+.search-box button{
+
+padding:14px 25px;
+
+margin-left:10px;
+
+border:none;
+
+background:#2e86c1;
+
+color:white;
+
+border-radius:30px;
+
+cursor:pointer;
+
+transition:0.3s;
+
+}
+
+.search-box button:hover{
+
+background:#1f618d;
+
+transform:scale(1.08);
+
+}
+
+
+
+/* EXAMPLE SEARCH */
+
+.example{
+
+margin-top:40px;
+
+}
+
+.example-list{
+
+display:flex;
+
+flex-wrap:wrap;
+
+justify-content:center;
+
+gap:12px;
+
+margin-top:20px;
+
+}
+
+.example-list span{
+
+background:white;
+
+border:1px solid #ddd;
+
+padding:10px 15px;
+
+border-radius:20px;
+
+cursor:pointer;
+
+transition:0.25s;
+
+}
+
+.example-list span:hover{
+
+background:#e8f0fe;
+
+transform:translateY(-5px);
+
+box-shadow:0 6px 12px rgba(0,0,0,0.1);
+
+}
+
+
+
+/* SUGGESTION */
+
+.suggestion-box{
+
+width:500px;
+
+margin:auto;
+
+background:white;
+
+border:1px solid #ddd;
+
+border-top:none;
+
+animation:suggestionAppear 0.3s;
+
+}
+
+@keyframes suggestionAppear{
+
+from{opacity:0; transform:translateY(-10px);}
+
+to{opacity:1; transform:translateY(0);}
+
+}
+
+.suggestion-box div{
+
+padding:10px;
+
+cursor:pointer;
+
+}
+
+.suggestion-box div:hover{
+
+background:#f2f2f2;
+
+}
+
+</style>
+
+</head>
+
+<body>
+
+
+<div class="logo">
+
+<h1>Dzakwan's Search</h1>
+
+</div>
+
+
+<form action="/search" class="search-box">
+
+<input
+type="text"
+name="q"
+id="searchInput"
+placeholder="Cari sesuatu tentang Edinburgh..."
+onkeyup="showSuggestion()"
+autocomplete="off">
+
+<button type="submit">Search</button>
+
+</form>
+
+
+<div id="suggestionBox" class="suggestion-box"></div>
+
+
+
+<div class="example">
+
+<h3>CONTOH PENCARIAN</h3>
+
+<div class="example-list">
+
+<span onclick="fill('mata uang edinburgh')">mata uang edinburgh</span>
+
+<span onclick="fill('sejarah kota edinburgh')">sejarah kota edinburgh</span>
+
+<span onclick="fill('populasi kota edinburgh')">populasi kota edinburgh</span>
+
+<span onclick="fill('universitas di edinburgh')">universitas di edinburgh</span>
+
+<span onclick="fill('tempat wisata edinburgh')">tempat wisata edinburgh</span>
+
+<span onclick="fill('budaya di edinburgh')">budaya di edinburgh</span>
+
+<span onclick="fill('iklim edinburgh')">iklim edinburgh</span>
+
+<span onclick="fill('transportasi di edinburgh')">transportasi di edinburgh</span>
+
+<span onclick="fill('festival di edinburgh')">festival di edinburgh</span>
+
+<span onclick="fill('arsitektur kota edinburgh')">arsitektur kota edinburgh</span>
+
+<span onclick="fill('teknologi di edinburgh')">teknologi di edinburgh</span>
+
+<span onclick="fill('ekonomi edinburgh')">ekonomi edinburgh</span>
+
+<span onclick="fill('makanan khas edinburgh')">makanan khas edinburgh</span>
+
+<span onclick="fill('olahraga di edinburgh')">olahraga di edinburgh</span>
+
+<span onclick="fill('lokasi edinburgh')">lokasi edinburgh</span>
+
+</div>
+
+</div>
+
+
+<script>
+
+const keywords = [
+
+"mata uang edinburgh",
+"sejarah kota edinburgh",
+"populasi kota edinburgh",
+"universitas di edinburgh",
+"tempat wisata edinburgh",
+"budaya di edinburgh",
+"iklim edinburgh",
+"transportasi di edinburgh",
+"festival di edinburgh",
+"arsitektur kota edinburgh",
+"teknologi di edinburgh",
+"ekonomi edinburgh",
+"makanan khas edinburgh",
+"olahraga di edinburgh",
+"lokasi edinburgh"
+
+]
+
+function fill(text){
+
+document.getElementById("searchInput").value=text
+
+}
+
+
+function showSuggestion(){
+
+let input=document.getElementById("searchInput").value.toLowerCase()
+
+let box=document.getElementById("suggestionBox")
+
+box.innerHTML=""
+
+if(input.length===0){
+return
+}
+
+keywords.forEach(function(word){
+
+if(word.includes(input)){
+
+box.innerHTML+="<div onclick='fill(\""+word+"\")'>"+word+"</div>"
+
+}
+
+})
+
+}
+
+</script>
+
+
+</body>
+</html>

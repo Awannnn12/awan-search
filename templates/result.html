@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+
+<title>Dzakwan's Search</title>
+
+<link rel="stylesheet" href="/static/style.css">
+
+</head>
+
+<body>
+
+<div class="topbar">
+
+<h2>Dzakwan's Search</h2>
+
+</div>
+
+<form action="/search" class="search-area">
+
+<input type="text" name="q" value="{{query}}">
+
+<button type="submit">Search</button>
+
+</form>
+
+
+<div class="result-box">
+
+{% if result %}
+
+<h2>{{result[1]}}</h2>
+
+<p>{{result[2]}}</p>
+
+{% else %}
+
+<h2>Hasil tidak ditemukan</h2>
+
+<p>Coba gunakan keyword seperti:</p>
+
+<ul>
+
+<li>apa mata uang edinburgh</li>
+<li>sejarah kota edinburgh</li>
+<li>makanan khas edinburgh</li>
+
+</ul>
+
+{% endif %}
+
+</div>
+
+</body>
+
+</html>
